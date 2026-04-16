@@ -1,0 +1,373 @@
+/* ==========================================================================
+   mvc-productos — Hoja de estilos
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 Helvetica, Arial, sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.5rem 0;
+    color: #111827;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Topbar
+   ========================================================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1e40af;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.topbar h1 {
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.topbar-right a {
+    color: #dbeafe;
+}
+
+/* El boton de cerrar sesion dentro de la topbar mantiene su fondo gris claro
+   con texto oscuro para contraste (evita ser arrastrado por el color blanco
+   heredado de la topbar). */
+.topbar-right a.btn-secondary {
+    color: #111827;
+}
+
+.usuario-info {
+    font-size: 0.9rem;
+}
+
+.idioma-selector {
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Container
+   ========================================================================== */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.actions-bar {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.05s;
+}
+
+.btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+.btn-small {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.btn-edit {
+    background: #f59e0b;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background: #d97706;
+}
+
+.btn-delete {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+/* ==========================================================================
+   Tabla de productos
+   ========================================================================== */
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tabla-productos thead {
+    background: #1e40af;
+    color: #fff;
+}
+
+.tabla-productos th,
+.tabla-productos td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-productos tbody tr:hover {
+    background: #f9fafb;
+}
+
+.col-acciones {
+    white-space: nowrap;
+}
+
+.col-acciones .btn {
+    margin-right: 0.25rem;
+}
+
+.sin-datos {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Alertas
+   ========================================================================== */
+.alert-error,
+.alert-success {
+    padding: 0.9rem 1.2rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background: #fee2e2;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+}
+
+.alert-error ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.alert-success {
+    background: #d1fae5;
+    border-left: 4px solid #059669;
+    color: #065f46;
+}
+
+/* ==========================================================================
+   Formulario
+   ========================================================================== */
+.form-producto {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+}
+
+.form-producto label {
+    display: block;
+    margin-bottom: 1.1rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-producto input[type="text"],
+.form-producto input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-top: 0.35rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-producto input[type="text"]:focus,
+.form-producto input[type="password"]:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.input-error {
+    border-color: #dc2626 !important;
+    background: #fef2f2;
+}
+
+.campo-error {
+    display: block;
+    margin-top: 0.3rem;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Login
+   ========================================================================== */
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    padding: 1rem;
+}
+
+.login-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 420px;
+    width: 100%;
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #1e40af;
+    font-size: 1.5rem;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #6b7280;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.login-card .idioma-selector {
+    text-align: center;
+    margin-bottom: 1.2rem;
+    font-size: 0.85rem;
+}
+
+.login-card form label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    margin-top: 0.35rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.login-card .btn {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.credenciales-prueba {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f3f4f6;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+.credenciales-prueba ul {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.25rem;
+}
+
+.credenciales-prueba li {
+    font-family: "Courier New", monospace;
+}
